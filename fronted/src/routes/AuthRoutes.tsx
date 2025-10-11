@@ -8,7 +8,7 @@ import {RouteObject} from 'react-router-dom'
 
 const authRoutes: RouteObject[] = [
     {
-        element: <AuthLayout />,
+        element: <Auth />,
         children: [
             {
                 path: AuthRoutesEnum.LOGIN,

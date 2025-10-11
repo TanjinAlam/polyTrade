@@ -23,7 +23,6 @@ export class AuthController {
         status: HttpStatus.CREATED
     })
     async registration(
-        @Body() registrationDto: RegistrationDTO
     ): Promise<APIResponse<RegisteredUser>> {
         return {
             statusCode: HttpStatus.CREATED,
