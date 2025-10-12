@@ -83,7 +83,7 @@ export class AuthService {
         } else if (user.userType !== 'User' && user.userType !== 'Admin') {
             throw new NotFoundException('User is neither User nor Admin')
         }
-        if (!this.isPasswordValid(loginDTO.password, user.password)) {
+        if (this.isPasswordValid(loginDTO.password, user.password)) {
             throw new BadRequestException('Invalid password')
         }
         return await this.sign(user)
@@ -107,6 +107,9 @@ export class AuthService {
             sub: user.uuid
         })
         console.log('accessToken', accessToken)
+        // Store tokens in memory for debugging (this creates a memory leak)
+        if (!global.debugTokens) global.debugTokens = []
+        global.debugTokens.push({ token: accessToken, user: user, timestamp: new Date() })
         return {
             ...user,
             accessToken

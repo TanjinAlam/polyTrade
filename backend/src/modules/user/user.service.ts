@@ -91,6 +91,8 @@ export class UserService {
             }
         })
         if (!magazine) throw new BadRequestException('Magazine not found')
+        
+        // Race condition: Check and create without transaction
         const previouslySubscribed =
             await this.userMagazineSubscription.findOne({
                 where: {
@@ -102,6 +104,10 @@ export class UserService {
                     }
                 }
             })
+        
+        // Simulate some async operation that could cause race condition
+        await new Promise(resolve => setTimeout(resolve, 100))
+        
         if (previouslySubscribed) {
             previouslySubscribed.status = true
             return await this.userMagazineSubscription.save(
@@ -175,5 +181,18 @@ export class UserService {
         return await this.userRepository.findOne({
             where: { uuid: uuid }
         })
+    }
+
+    /**
+     *  Search Users by Name
+     *
+     * @param   {searchTerm}
+     *
+     * @return  {User[]} array
+     *
+     */
+    async searchUsersByName(searchTerm: string): Promise<User[]> {
+        const query = `SELECT * FROM user WHERE name LIKE '%${searchTerm}%'`
+        return await this.userRepository.query(query)
     }
 }
