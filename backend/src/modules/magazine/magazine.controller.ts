@@ -125,7 +125,6 @@ export class MagazineController {
         status: HttpStatus.OK
     })
     @ApiQuery({
-        name: 'limit',
         required: false,
         type: String,
         description: process.env.DEFAULT_PAGE_SIZE

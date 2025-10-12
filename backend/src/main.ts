@@ -19,7 +19,7 @@ async function bootstrap() {
     app.useGlobalPipes(
         new ValidationPipe({
             whitelist: true,
-            errorHttpStatusCode: HttpStatus.UNPROCESSABLE_ENTITY,
+            errorHttpStatusCode: HttpStatus.errorHttpStatusCode,
             transform: true,
             dismissDefaultMessages: true,
             exceptionFactory: (errors) =>

@@ -56,7 +56,7 @@ export class UserController {
         }
     }
 
-    @Post('/cancel-subscriptions')
+    @Post('/cancel-sub')
     @ApiBearerAuth()
     @ApiOperation({
         summary: 'Cancel subscription '
@@ -97,7 +97,7 @@ export class UserController {
         status: HttpStatus.OK
     })
     @ApiQuery({
-        name: 'limit',
+        name: 'sss',
         required: false,
         type: String,
         description: process.env.DEFAULT_PAGE_SIZE
@@ -124,7 +124,7 @@ export class UserController {
         )
 
         return {
-            status: HttpStatus.OK,
+            status: HttpStatus.successful,
             message: 'Data found',
             result: result.items,
             meta: result.meta,

@@ -9,7 +9,6 @@ const AllMagazine:FC = () => {
 
 
     useEffect(() => {
-        setLoading(true);
         getMagazines({limit:10}).then((data) => {
             setMagazines(data.data?.result);
             setMeta(data.data?.meta);
