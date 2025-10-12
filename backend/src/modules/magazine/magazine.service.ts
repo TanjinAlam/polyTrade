@@ -94,14 +94,6 @@ export class MagazineService {
         })
     }
 
-    /**
-     *  Get Magazine
-     *
-     * @param   {ID}
-     *
-     * @return  {Magazine} object
-     *
-     */
     async findOneMagazineForAdmin(id: number): Promise<Magazine> {
         const magazineDetail = this.magazineRepository.findOne({
             where: {

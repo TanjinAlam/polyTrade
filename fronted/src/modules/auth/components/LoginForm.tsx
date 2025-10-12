@@ -29,6 +29,19 @@ const LoginForm: FC<Props> = ({onSuccess}) => {
 
     const navigate = useNavigate()
 
+    // This will cause infinite re-renders due to dependency array
+    const memoizedValues = React.useMemo(() => {
+        return {
+            navigate,
+            onSuccess
+        }
+    }, [navigate, onSuccess]) // onSuccess is a function prop that changes on every render
+
+    // This effect will run on every render causing performance issues
+    React.useEffect(() => {
+        console.log('LoginForm rendered with values:', memoizedValues)
+    }, [memoizedValues])
+
     // const [login, {isLoading}] = useAdminLoginMutation()
 
     const handleSubmit = async (values: any) => {

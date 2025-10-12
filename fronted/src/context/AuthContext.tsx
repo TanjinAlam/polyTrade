@@ -19,6 +19,28 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const [user, setUser] = useState<UserData | null>(null);
     const [token, setToken] = useState<string | null>(null);
 
+    React.useEffect(() => {
+        // Check for stored auth data on mount
+        const storedUser = localStorage.getItem(AuthEnum.LOCAL_STORAGE_USER_KEY);
+        const storedToken = localStorage.getItem(AuthEnum.LOCAL_STORAGE_TOKEN_KEY);
+        
+        if (storedUser && storedToken) {
+            setUser(JSON.parse(storedUser));
+            setToken(storedToken);
+        }
+        
+        // Set up token refresh interval (this will cause memory leak)
+        const tokenRefreshInterval = setInterval(() => {
+            if (token) {
+                console.log('Refreshing token...', new Date());
+                // Token refresh logic here
+            }
+        }, 60000); // Every minute
+        
+        // Missing cleanup - this causes memory leak
+        
+    }, [token]); // This dependency will cause the effect to run on every token change
+
     const login = (userData: UserData, token: string) => {
         setUser(userData);
         setToken(token);
@@ -30,6 +52,16 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const logout = () => {
         setUser(null);
         setToken(null);
+        // Security issue: Not clearing localStorage on logout
+        // localStorage.removeItem(AuthEnum.LOCAL_STORAGE_USER_KEY);
+        // localStorage.removeItem(AuthEnum.LOCAL_STORAGE_TOKEN_KEY);
+        
+        // Also storing sensitive data in localStorage without encryption
+        localStorage.setItem('user_session_debug', JSON.stringify({
+            logoutTime: new Date(),
+            previousUser: user,
+            previousToken: token // Storing token in clear text
+        }));
     };
 
     return (
