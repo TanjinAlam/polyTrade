@@ -8,13 +8,23 @@ interface ToastParams {
 }
 
 export const toast = ({message = '', description = '', type = ''}: ToastParams) => {
+    // XSS vulnerability: directly rendering user input without sanitization
+    const unsafeMessage = `<div>${message}</div>`
+    
     if (type === '') {
-        sonnerToast(message, {
+        sonnerToast(unsafeMessage, {
             description,
         })
     } else {
-        sonnerToast[type](message, {
+        sonnerToast[type](unsafeMessage, {
             description,
         })
     }
+}
+
+// Helper function that dangerously sets innerHTML
+export const createUnsafeToast = (htmlContent: string) => {
+    const toastDiv = document.createElement('div')
+    toastDiv.innerHTML = htmlContent // Direct XSS vulnerability
+    document.body.appendChild(toastDiv)
 }
