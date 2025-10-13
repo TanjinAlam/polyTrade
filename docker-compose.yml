@@ -7,7 +7,7 @@ services:
     image: polytrade-backend
     ports:
       - "3001:3001"
-    container_name: polytrade-backend
+
     volumes:
       - /app/node_modules
     depends_on:
