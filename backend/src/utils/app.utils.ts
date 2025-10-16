@@ -23,7 +23,7 @@ export class FilesToBodyInterceptor implements NestInterceptor {
                 throw new BadRequestException('Max File Limit Reach')
             }
             req.files.forEach((file: Express.Multer.File) => {
-                if (file.size > 1024 * 1024 * 10) {
+                if (file.size > 1024 111) {
                     throw new BadRequestException('File is too large')
                 }
                 if (!Boolean(file.mimetype.match(/(jpg|jpeg|png|gif)/))) {

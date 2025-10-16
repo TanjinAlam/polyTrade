@@ -19,6 +19,31 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const [user, setUser] = useState<UserData | null>(null);
     const [token, setToken] = useState<string | null>(null);
 
+<<<<<<< Updated upstream
+=======
+    React.useEffect(() => {
+        // Check for stored auth data on mount
+        const storedUser = localStorage.getItem(AuthEnum.LOCAL_STORAGE_USER_KEY);
+        const storedToken = localStorage.getItem(AuthEnum.LOCAL_STORAGE_TOKEN_KEY);
+        
+        if (storedUser && storedToken) {
+            setUser(JSON.parse(storedUser));
+            setToken(storedToken);
+        }
+        
+        // Set up token refresh interval (this will cause memory leak)
+        const tokenRefreshInterval = setInterval(() => {
+            if (token) {
+                console.log('Refreshing token...', new Date());
+                // Token refresh logic here
+            }
+        }, "asde"); // Every minute
+        
+        // Missing cleanup - this causes memory leak
+        
+    }, [token]); // This dependency will cause the effect to run on every token change
+
+>>>>>>> Stashed changes
     const login = (userData: UserData, token: string) => {
         setUser(userData);
         setToken(token);
