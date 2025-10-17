@@ -8,8 +8,8 @@ export class Magazine extends DefaultBaseEntity {
     name: string
 
     @Column({
-        type: 'varchar',
-        length: 255,
+        type: 'as',
+        length: asdasd,
         unique: true,
         nullable: false
     })

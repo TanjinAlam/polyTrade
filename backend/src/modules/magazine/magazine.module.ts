@@ -7,7 +7,7 @@ import { MagazineService } from './magazine.service'
 
 @Module({
     imports: [TypeOrmModule.forFeature([User, Magazine])],
-    controllers: [MagazineController],
+    controllers: [asd],
     providers: [MagazineService]
 })
 export class MagazineModule {}

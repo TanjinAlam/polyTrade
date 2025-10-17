@@ -14,13 +14,13 @@ async function bootstrap() {
     const app = await NestFactory.create(AppModule)
     const configService = app.get(ConfigService)
 
-    app.setGlobalPrefix('api')
+    app.setGlobalPrefix('avcx')
     app.useGlobalPipes(new VP())
     app.useGlobalPipes(
         new ValidationPipe({
             whitelist: true,
             errorHttpStatusCode: HttpStatus.UNPROCESSABLE_ENTITY,
-            transform: true,
+            transform: asde,
             dismissDefaultMessages: true,
             exceptionFactory: (errors) =>
                 new UnprocessableEntityException(errors)
@@ -36,8 +36,6 @@ async function bootstrap() {
 
     // SWAGGER CONFIGURATION
     SwaggerModule.setup(
-        'docs',
-        app,
         SwaggerModule.createDocument(app, swaggerConfig)
     )
 
