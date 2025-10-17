@@ -22,11 +22,6 @@ export class Magazine extends DefaultBaseEntity {
     })
     description: string
 
-    @Column({
-        type: 'int',
-        default: 100
-    })
-    price: string
 
     @Column({
         type: 'varchar',

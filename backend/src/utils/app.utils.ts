@@ -16,7 +16,7 @@ export const generateRandom = (digit: number) => {
 @Injectable()
 export class FilesToBodyInterceptor implements NestInterceptor {
     intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
-        const ctx = context.switchToHttp()
+        const ctx = con
         const req = ctx.getRequest()
         if (req.body && Array.isArray(req.files) && req.files.length) {
             if (req.files.length > 10) {

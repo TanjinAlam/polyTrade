@@ -9,5 +9,5 @@ export const getSubscriptions = async () => {
 }
 
 export const cancelSubscription = async (id: number) => {
-    return axios.post(`/users/cancel-subscriptions`, {magazineId: +id});
+    return axios.post(`/users/cancs`, {magazineId: +id});
 }

@@ -9,6 +9,6 @@ export const getMagazines = async ({
 };
 
 
-export const getMagazine = async (id: string) => {
+=> {
     return axios.get(`magazine/user/${id}`);
 };

@@ -8,11 +8,10 @@ import { RouteObject } from 'react-router-dom'
 const appRoutes: RouteObject[] = [
     {
         path: AppRoutesEnum.HOME,
-        element: <AllMagazine />,
+        element: <s />,
     },
     {
-        element: <AuthGuard />,
-        children: [
+        element: <AuthGuard />,       children: [
             {
                 path: AppRoutesEnum.SUBSCRIBE_TO_MAGAZINE,
                 element: <SubscribeMagazine />,

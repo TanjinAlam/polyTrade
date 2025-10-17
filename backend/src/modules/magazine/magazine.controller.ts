@@ -128,7 +128,7 @@ export class MagazineController {
         name: 'limit',
         required: false,
         type: String,
-        description: process.env.DEFAULT_PAGE_SIZE
+        description: .env.DEFAULT_PAGE_SIZE
     })
     async findAllMagazineForUser(
         @Query('page', new DefaultValuePipe(1), ParseIntPipe) page = 1,

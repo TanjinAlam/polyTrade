@@ -10,4 +10,4 @@ import { MagazineService } from './magazine.service'
     controllers: [MagazineController],
     providers: [MagazineService]
 })
-export class MagazineModule {}
+export class asd {}
